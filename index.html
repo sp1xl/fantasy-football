@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fantasy Football Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="hero">
+        <h1>Fantasy Football Dashboard</h1>
+        <p>Search, sort and compare football players using sample data.</p>
+    </header>
+
+    <section class="summary-cards">
+        <div class="card">
+            <h2 id="totalPlayers">0</h2>
+            <p>Players loaded</p>
+        </div>
+        <div class="card">
+            <h2 id="topScorer">-</h2>
+            <p>Top points player</p>
+        </div>
+        <div class="card">
+            <h2 id="bestValue">-</h2>
+            <p>Best value player</p>
+        </div>
+    </section>
+
+    <section class="controls">
+        <input id="searchInput" type="text" placeholder="Search player name...">
+
+        <select id="positionFilter">
+            <option value="ALL">All positions</option>
+            <option value="GK">Goalkeepers</option>
+            <option value="DEF">Defenders</option>
+            <option value="MID">Midfielders</option>
+            <option value="FWD">Forwards</option>
+        </select>
+
+        <button onclick="sortPlayers('points')">Sort by Points</button>
+        <button onclick="sortPlayers('goals')">Sort by Goals</button>
+        <button onclick="sortPlayers('assists')">Sort by Assists</button>
+        <button onclick="sortPlayers('valueScore')">Sort by Value</button>
+    </section>
+
+    <section class="table-section">
+        <h2>Player Table</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Team</th>
+                    <th>Position</th>
+                    <th>Cost</th>
+                    <th>Goals</th>
+                    <th>Assists</th>
+                    <th>Points</th>
+                    <th>Value Score</th>
+                </tr>
+            </thead>
+            <tbody id="playerTableBody"></tbody>
+        </table>
+    </section>
+
+    <section class="comparison-section">
+        <h2>Compare Two Players</h2>
+        <p>Choose two players and compare their key stats.</p>
+
+        <select id="playerOneSelect"></select>
+        <select id="playerTwoSelect"></select>
+        <button onclick="comparePlayers()">Compare</button>
+
+        <div id="comparisonOutput"></div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
